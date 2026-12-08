@@ -12,6 +12,7 @@ p.intro { text-align: center; }
 .parte h2 { margin: 0 0 8px 0; }
 .parte p { margin: 0 0 12px 0; color: #555; }
 audio { width: 100%; }
+.trecho { font-size: 14px; color: #16a34a; margin: 8px 0 0 0; }
 a.baixar { display: inline-block; margin-top: 12px; color: #16a34a; }
 </style>
 </head>
@@ -22,24 +23,55 @@ a.baixar { display: inline-block; margin-top: 12px; color: #16a34a; }
 <div class="parte">
 <h2>Parte 1 de 3 — 4h09min</h2>
 <p>Do Preâmbulo até o art. 107, aproximadamente.</p>
-<audio controls preload="none" src="constituicao-federal-parte-1-de-3.mp3"></audio>
-<br><a class="baixar" href="constituicao-federal-parte-1-de-3.mp3" download>Baixar a parte 1 (MP3, ~57 MB)</a>
+<audio controls preload="none" id="audio-1"></audio>
+<p class="trecho" id="trecho-1">Trecho 1 de 2 — aperte o play para ouvir.</p>
+<br><a class="baixar" href="constituicao-federal-parte-1a-de-3.mp3" download>Baixar a parte 1, trecho 1 (MP3, ~29 MB)</a><br>
+<a class="baixar" href="constituicao-federal-parte-1b-de-3.mp3" download>Baixar a parte 1, trecho 2 (MP3, ~29 MB)</a>
 </div>
 
 <div class="parte">
 <h2>Parte 2 de 3 — 4h09min</h2>
 <p>Do art. 108 até o art. 212, aproximadamente.</p>
-<audio controls preload="none" src="constituicao-federal-parte-2-de-3.mp3"></audio>
-<br><a class="baixar" href="constituicao-federal-parte-2-de-3.mp3" download>Baixar a parte 2 (MP3, ~57 MB)</a>
+<audio controls preload="none" id="audio-2"></audio>
+<p class="trecho" id="trecho-2">Trecho 1 de 2 — aperte o play para ouvir.</p>
+<br><a class="baixar" href="constituicao-federal-parte-2a-de-3.mp3" download>Baixar a parte 2, trecho 1 (MP3, ~29 MB)</a><br>
+<a class="baixar" href="constituicao-federal-parte-2b-de-3.mp3" download>Baixar a parte 2, trecho 2 (MP3, ~29 MB)</a>
 </div>
 
 <div class="parte">
 <h2>Parte 3 de 3 — 4h09min</h2>
 <p>Do art. 213 até o final do ADCT, aproximadamente.</p>
-<audio controls preload="none" src="constituicao-federal-parte-3-de-3.mp3"></audio>
-<br><a class="baixar" href="constituicao-federal-parte-3-de-3.mp3" download>Baixar a parte 3 (MP3, ~57 MB)</a>
+<audio controls preload="none" id="audio-3"></audio>
+<p class="trecho" id="trecho-3">Trecho 1 de 2 — aperte o play para ouvir.</p>
+<br><a class="baixar" href="constituicao-federal-parte-3a-de-3.mp3" download>Baixar a parte 3, trecho 1 (MP3, ~29 MB)</a><br>
+<a class="baixar" href="constituicao-federal-parte-3b-de-3.mp3" download>Baixar a parte 3, trecho 2 (MP3, ~29 MB)</a>
 </div>
 
 <p class="intro">Texto oficial: Constituição da República Federativa do Brasil de 1988.</p>
+
+<script>
+function montarParte(n, arquivos) {
+  var audio = document.getElementById('audio-' + n);
+  var rotulo = document.getElementById('trecho-' + n);
+  var i = 0;
+  audio.src = arquivos[0];
+  audio.addEventListener('ended', function () {
+    if (i + 1 < arquivos.length) {
+      i++;
+      audio.src = arquivos[i];
+      rotulo.textContent = 'Trecho ' + (i + 1) + ' de ' + arquivos.length + ' — continuando a parte ' + n + '.';
+      audio.play();
+    } else {
+      rotulo.textContent = 'Parte ' + n + ' terminada.';
+    }
+  });
+  audio.addEventListener('play', function () {
+    rotulo.textContent = 'Trecho ' + (i + 1) + ' de ' + arquivos.length + ' — tocando.';
+  });
+}
+montarParte(1, ['constituicao-federal-parte-1a-de-3.mp3', 'constituicao-federal-parte-1b-de-3.mp3']);
+montarParte(2, ['constituicao-federal-parte-2a-de-3.mp3', 'constituicao-federal-parte-2b-de-3.mp3']);
+montarParte(3, ['constituicao-federal-parte-3a-de-3.mp3', 'constituicao-federal-parte-3b-de-3.mp3']);
+</script>
 </body>
 </html>
